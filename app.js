@@ -1,6 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
 
 const MIN = 3;
 const PAL = ['#f2b134','#5b86e5','#6cc3a0','#b57bd0','#f29bb5','#ff7a5c','#9ad0e8','#d9c25a'];
@@ -170,7 +169,12 @@ $('add').addEventListener('submit', async e => {
 });
 
 render();
-if (!firebaseConfig || !firebaseConfig.projectId || String(firebaseConfig.apiKey).startsWith('PASTE')) {
+let firebaseConfig = null, configBroken = false;
+try { ({ firebaseConfig } = await import('./firebase-config.js')); } catch (e) { console.error(e); configBroken = true; }
+if (configBroken) {
+  loaded = true; render();
+  status('firebase-config.js has an error. It should hold only "export const firebaseConfig = { ... };" (see README.md).');
+} else if (!firebaseConfig || !firebaseConfig.projectId || String(firebaseConfig.apiKey).startsWith('PASTE')) {
   loaded = true; render();
   status('Almost there: paste your Firebase settings into firebase-config.js to turn on the shared list (see README.md).');
 } else {
