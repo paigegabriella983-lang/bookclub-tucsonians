@@ -2,7 +2,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const MIN = 3;
-const PAL = ['#d4a373','#a3b18a','#e2b45c','#d29a8e','#c9b79c','#e07a5f','#9db4ab','#b08968'];
+const PAL = ['#c69c6d','#6f4e37','#e3c9a3','#a0522d','#d9a55b','#8b5e3c','#ead9c2','#b5654a'];
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const mix = (h1, h2, t) => '#' + hex2rgb(h1).map((v,i) => Math.round(v*(1-t) + hex2rgb(h2)[i]*t).toString(16).padStart(2,'0')).join('');
+const textOn = h => { const [r,g,b] = hex2rgb(h).map(v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r + .7152*g + .0722*b > .22 ? '#2e1f16' : '#fbf3e8'; };
+const chip = name => `background:${colorFor(name)};color:${textOn(colorFor(name))}`;
 const STARTER = [
   ['The Thursday Murder Club','Richard Osman','Mystery'],['Rebecca','Daphne du Maurier','Mystery'],['The Secret History','Donna Tartt','Mystery'],
   ['Educated','Tara Westover','Memoir'],['Crying in H Mart','Michelle Zauner','Memoir'],['Born a Crime','Trevor Noah','Memoir'],
@@ -42,7 +46,7 @@ function wheelSVG(items, emptyText){
     const deg = mid*180/Math.PI;
     const fs = n > 10 ? 6.5 : n > 6 ? 7.5 : 9;
     const flip = ((deg % 360) + 360) % 360 > 90 && ((deg % 360) + 360) % 360 < 270;
-    s += path + `<text transform="rotate(${(flip ? deg + 180 : deg).toFixed(2)}) translate(${flip ? -88 : 88} 0)" text-anchor="${flip ? 'start' : 'end'}" dy="3" font-size="${fs}" font-weight="700" fill="#2e1f16" font-family="Figtree,sans-serif">${esc(short(it.label, it.max))}</text>`;
+    s += path + `<text transform="rotate(${(flip ? deg + 180 : deg).toFixed(2)}) translate(${flip ? -88 : 88} 0)" text-anchor="${flip ? 'start' : 'end'}" dy="3" font-size="${fs}" font-weight="700" fill="${textOn(it.color)}" font-family="Figtree,sans-serif">${esc(short(it.label, it.max))}</text>`;
   });
   return s + '</g><circle r="14" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/><circle r="97" fill="none" stroke="var(--ink)" stroke-width="2.5"/>';
 }
@@ -61,7 +65,7 @@ function themeBooks(){ return chosenTheme ? (groups().find(g => key(g.name) === 
 function drawB(){
   const list = themeBooks();
   const col = chosenTheme ? colorFor(chosenTheme) : '#d8c8b4';
-  const items = list.map((b,i) => ({label: b.title, color: [col, `color-mix(in srgb, ${col} 55%, #fff6ea)`, `color-mix(in srgb, ${col} 78%, #2e1f16)`][(list.length % 3 === 1 && i === list.length - 1 && i > 0) ? 1 : i % 3], max: 18}));
+  const items = list.map((b,i) => ({label: b.title, color: [col, mix(col, '#fff6ea', .38), mix(col, '#2e1f16', .28)][(list.length % 3 === 1 && i === list.length - 1 && i > 0) ? 1 : i % 3], max: 16}));
   $('bw').innerHTML = wheelSVG(items, chosenTheme ? 'No books left here' : 'Spin the theme first');
   setRot($('bw'), bRot, false);
   $('spinB').disabled = spinning || !list.length;
@@ -69,9 +73,9 @@ function drawB(){
 function ticket(state){
   const t = $('ticket'); t.classList.toggle('won', state === 'book');
   if (state === 'theme') {
-    t.innerHTML = `<p class="lab">Theme</p><p><span class="chip" style="background:${colorFor(chosenTheme)}">${esc(chosenTheme)}</span></p><p class="by">${themeBooks().length} books on this shelf. Now spin the book wheel.</p>`;
+    t.innerHTML = `<p class="lab">Theme</p><p><span class="chip" style="${chip(chosenTheme)}">${esc(chosenTheme)}</span></p><p class="by">${themeBooks().length} books on this shelf. Now spin the book wheel.</p>`;
   } else if (state === 'book') {
-    t.innerHTML = `<p class="lab">The wheel says</p><p class="big">${esc(picked.title)}</p><p class="by">${picked.author ? 'by ' + esc(picked.author) + ' · ' : ''}<span class="chip" style="background:${colorFor(picked.theme)}">${esc(norm(picked.theme))}</span></p><button class="go" id="lock">Lock it in</button><button class="small" id="again">Spin again</button>`;
+    t.innerHTML = `<p class="lab">The wheel says</p><p class="big">${esc(picked.title)}</p><p class="by">${picked.author ? 'by ' + esc(picked.author) + ' · ' : ''}<span class="chip" style="${chip(picked.theme)}">${esc(norm(picked.theme))}</span></p><button class="go" id="lock">Lock it in</button><button class="small" id="again">Spin again</button>`;
     $('lock').addEventListener('click', lockIn);
     $('again').addEventListener('click', spinBook);
   } else if (state === 'locked') {
@@ -155,7 +159,7 @@ function render(){
   } else {
     $('list').innerHTML = gs.length ? gs.map(g => {
       const need = MIN - g.books.length;
-      return `<div class="theme"><div class="thead"><div class="left"><span class="chip" style="background:${colorFor(g.name)}">${esc(g.name)}</span><span class="count">${g.books.length} ${g.books.length === 1 ? 'book' : 'books'}${need > 0 ? ` · needs ${need} more for the wheel` : ''}</span></div><button class="small" data-pick="${esc(g.name)}">Spin this theme</button></div><ul>${
+      return `<div class="theme"><div class="thead"><div class="left"><span class="chip" style="${chip(g.name)}">${esc(g.name)}</span><span class="count">${g.books.length} ${g.books.length === 1 ? 'book' : 'books'}${need > 0 ? ` · needs ${need} more for the wheel` : ''}</span></div><button class="small" data-pick="${esc(g.name)}">Spin this theme</button></div><ul>${
         g.books.map(b => `<li class="book"><div><span class="t">${esc(b.title)}</span>${b.author ? ` <span class="a">by ${esc(b.author)}</span>` : ''}${b.by ? ` <span class="a">· from ${esc(b.by)}</span>` : ''}</div><button class="x" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">Remove</button></li>`).join('')
       }</ul></div>`;
     }).join('') : '<p class="note" style="text-align:left">Every suggestion has been read. Add some new ones.</p>';
