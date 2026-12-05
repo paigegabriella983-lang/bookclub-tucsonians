@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const MIN = 3;
-const PAL = ['#f2b134','#5b86e5','#6cc3a0','#b57bd0','#f29bb5','#ff7a5c','#9ad0e8','#d9c25a'];
+const PAL = ['#d4a373','#a3b18a','#e2b45c','#d29a8e','#c9b79c','#e07a5f','#9db4ab','#b08968'];
 const STARTER = [
   ['The Thursday Murder Club','Richard Osman','Mystery'],['Rebecca','Daphne du Maurier','Mystery'],['The Secret History','Donna Tartt','Mystery'],
   ['Educated','Tara Westover','Memoir'],['Crying in H Mart','Michelle Zauner','Memoir'],['Born a Crime','Trevor Noah','Memoir'],
@@ -42,7 +42,7 @@ function wheelSVG(items, emptyText){
     const deg = mid*180/Math.PI;
     const fs = n > 10 ? 6.5 : n > 6 ? 7.5 : 9;
     const flip = ((deg % 360) + 360) % 360 > 90 && ((deg % 360) + 360) % 360 < 270;
-    s += path + `<text transform="rotate(${(flip ? deg + 180 : deg).toFixed(2)}) translate(${flip ? -88 : 88} 0)" text-anchor="${flip ? 'start' : 'end'}" dy="3" font-size="${fs}" font-weight="700" fill="#1d1a2b" font-family="Figtree,sans-serif">${esc(short(it.label, it.max))}</text>`;
+    s += path + `<text transform="rotate(${(flip ? deg + 180 : deg).toFixed(2)}) translate(${flip ? -88 : 88} 0)" text-anchor="${flip ? 'start' : 'end'}" dy="3" font-size="${fs}" font-weight="700" fill="#2e1f16" font-family="Figtree,sans-serif">${esc(short(it.label, it.max))}</text>`;
   });
   return s + '</g><circle r="14" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/><circle r="97" fill="none" stroke="var(--ink)" stroke-width="2.5"/>';
 }
@@ -60,8 +60,8 @@ function drawT(){
 function themeBooks(){ return chosenTheme ? (groups().find(g => key(g.name) === key(chosenTheme))?.books || []) : []; }
 function drawB(){
   const list = themeBooks();
-  const col = chosenTheme ? colorFor(chosenTheme) : '#ccc';
-  const items = list.map((b,i) => ({label: b.title, color: i % 2 ? `color-mix(in srgb, ${col} 62%, white)` : col, max: 18}));
+  const col = chosenTheme ? colorFor(chosenTheme) : '#d8c8b4';
+  const items = list.map((b,i) => ({label: b.title, color: [col, `color-mix(in srgb, ${col} 55%, #fff6ea)`, `color-mix(in srgb, ${col} 78%, #2e1f16)`][(list.length % 3 === 1 && i === list.length - 1 && i > 0) ? 1 : i % 3], max: 18}));
   $('bw').innerHTML = wheelSVG(items, chosenTheme ? 'No books left here' : 'Spin the theme first');
   setRot($('bw'), bRot, false);
   $('spinB').disabled = spinning || !list.length;

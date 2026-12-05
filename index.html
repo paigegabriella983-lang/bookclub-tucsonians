@@ -11,10 +11,10 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
 /* VOICE everyday, among friends
    IDEA a fairground prize wheel crossed with a bookshop shelf: spin, land, take home a book
    PICTURE two big painted wheels, theme then book, with a pointer and a ticket for the result
-   COLOUR tomato band, white ground, ink plum-black; theme slices in marigold, cobalt, mint, plum, pink, tomato
+   COLOUR cafe: dark-roast band, latte-foam ground, espresso ink, terracotta accent; slices in caramel, sage, honey, dusty rose
    TYPE Young Serif display + Figtree text
    LAYOUT laptop: title row, wheels side by side with a ticket between; phone: theme wheel, ticket, book wheel stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131c);--ink:light-dark(#1d1a2b,#f3eff8);--soft:light-dark(#6b6478,#a9a1b6);--line:light-dark(#e7e2ec,#2e2838);--panel:light-dark(#faf7fb,#1f1b27);--band:light-dark(#e2412b,#a8301f);--bandink:#fff;--accent:light-dark(#e2412b,#ff7a62)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e6,#1b140f);--ink:light-dark(#2e1f16,#f1e6d6);--soft:light-dark(#7a6453,#b9a48e);--line:light-dark(#e4d5c1,#3a2b21);--panel:light-dark(#efe3d2,#251a13);--card:light-dark(#fffaf3,#211711);--band:light-dark(#4a2f22,#2c1c13);--bandink:#f7ecdc;--accent:light-dark(#b8613a,#e08a5a);--cactus:#7f9c69;--cactus-dk:#5d7a4e;--sun:#e0a95b;--mesa:light-dark(#3a2419,#22150e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -22,12 +22,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px));padding-bottom:clamp(120px,14vw,170px)}
 h1{font:400 clamp(34px,5vw,52px)/1.05 "Young Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
-header p{margin:.5em 0 0;max-width:60ch;font-size:17px;opacity:.92}
+header p{margin:.5em 0 0;max-width:60ch;font-size:17px;opacity:.9}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.saguaro{width:clamp(130px,20vw,250px);height:auto;display:block;margin-bottom:calc(-1*clamp(20px,3vw,40px))}
+@media(max-width:600px){.hero{gap:8px}.saguaro{width:104px;margin-bottom:-12px}}
 h2{font:400 clamp(24px,3vw,32px)/1.1 "Young Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 .4em}
 h3{font-size:17px;margin:0}
 .stage{margin-top:calc(-1*clamp(110px,13vw,150px));padding-top:0}
 .wheels{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
-.wcol{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
+.wcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
 .wcol h3{align-self:flex-start;display:flex;gap:8px;align-items:baseline}
 .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
 .wheel{position:relative;width:100%;max-width:400px;aspect-ratio:1}
@@ -47,7 +50,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .ticket .big{font:400 26px/1.15 "Young Serif",Georgia,serif;margin:0;overflow-wrap:anywhere}
 .ticket .by{margin:0;color:var(--soft)}
 .ticket.won{border-style:solid;border-color:var(--accent)}
-.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:#1d1a2b}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:#2e1f16}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 form.add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:22px}
 input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
@@ -70,9 +73,29 @@ li.book{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-ite
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hero"><div>
   <h1>Book Club Wheel</h1>
   <p>Spin for a theme, then spin that theme's shelf to pick the month's book. A theme joins the wheel once it has 3 suggestions.</p>
+</div>
+  <svg class="saguaro" viewBox="0 0 260 230" role="img" aria-label="A saguaro cactus under the desert sun">
+    <defs><clipPath id="trunkClip"><rect x="112" y="34" width="38" height="196" rx="19"/></clipPath></defs>
+    <circle cx="196" cy="70" r="44" fill="var(--sun)"/>
+    <path d="M0 230V196Q38 180 70 190T150 186Q200 174 260 184V230Z" fill="var(--mesa)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M118 132H90Q78 132 78 120V84" stroke="var(--cactus)" stroke-width="28"/>
+      <path d="M144 108H170Q182 108 182 96V58" stroke="var(--cactus)" stroke-width="26"/>
+      <path d="M118 132H90Q78 132 78 120V84" stroke="var(--cactus-dk)" stroke-width="2" opacity=".7"/>
+      <path d="M144 108H170Q182 108 182 96V58" stroke="var(--cactus-dk)" stroke-width="2" opacity=".7"/>
+    </g>
+    <rect x="112" y="34" width="38" height="196" rx="19" fill="var(--cactus)"/>
+    <g clip-path="url(#trunkClip)">
+      <rect x="138" y="30" width="14" height="200" fill="var(--cactus-dk)"/>
+      <path d="M121 40V230M131 36V230M141 38V230" stroke="var(--cactus-dk)" stroke-width="2" opacity=".75"/>
+      <rect x="114" y="30" width="5" height="200" fill="#fff" opacity=".18"/>
+    </g>
+    <g fill="#f3d9c9"><circle cx="122" cy="38" r="5"/><circle cx="131" cy="33" r="5.5"/><circle cx="140" cy="38" r="5"/><circle cx="182" cy="55" r="4.5"/></g>
+    <path d="M70 230Q90 214 112 222M150 222Q176 212 200 230" fill="var(--mesa)"/>
+  </svg>
 </div></header>
 
 <section class="band stage"><div class="wrap wheels">
