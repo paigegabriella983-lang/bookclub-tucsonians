@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone with the page link can read and edit the book list.
+    // Writes must look like a book, so the database can't be used for anything else.
+    match /books/{bookId} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['title','author','theme','status','by','addedAt','readAt'])
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120
+        && request.resource.data.theme is string && request.resource.data.theme.size() > 0 && request.resource.data.theme.size() <= 40
+        && request.resource.data.author is string && request.resource.data.author.size() <= 80
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40
+        && request.resource.data.status in ['open','read'];
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
